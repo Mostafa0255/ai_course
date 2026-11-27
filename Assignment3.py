@@ -38,28 +38,26 @@ for s in risk_levels:
 high_num=scores[0]
 high_name=customers[0]
 for n,m  in zip(scores,customers):
-    if n>=high_num :
+    if n>high_num :
         high_num=n
         high_name=m
-    else:
-        continue
+
 
 #print(high_name , high_num)
 
 low_num=scores[0]
 low_name=customers[0]
 for n,m  in zip(scores,customers):
-    if n<=low_num :
+    if n<low_num :
         low_num=n
         low_name=m
-    else:
-        continue
+
 
 #print(low_name , low_num)
-print(f"Name  Score  Risk")
-print("------------------")
-for i,m,j in zip(customers,scores,risk_levels):
-    print (f"{i} , {m} , {j}")
+#print(f"Name  Score  Risk")
+#print("------------------")
+#for i,m,j in zip(customers,scores,risk_levels):
+#   print (f"{i} , {m} , {j}")
 
 #Average Score
 average_score=0
@@ -68,51 +66,58 @@ for i in scores:
 
 average_score=average_score/len(scores)
 
-print ("=============== SUMMARY ================")
-print(f"High Risk: {num_high}")
-print(f"Medium Risk: {num_medium}")
-print(f"Low Risk: {num_low}")
-print(f"Average Score: {average_score:.2f}")
-print()
-print(f"Best Customer: {high_name}({high_num})")
-print(f"Worst  Customer: {low_name}({low_num})")
+#print ("=============== SUMMARY ================")
+#print(f"High Risk: {num_high}")
+#print(f"Medium Risk: {num_medium}")
+#print(f"Low Risk: {num_low}")
+#print(f"Average Score: {average_score:.2f}")
+#print()
+#print(f"Best Customer: {high_name}({high_num})")
+#print(f"Worst  Customer: {low_name}({low_num})")
 
-print()
-print()
-print()
+#print()
+#print()
+#print()
 
-while n:
+while True:
     print("========== MENU ==========")
     print("1. Show All Customers")
     print("2. Search for a Customer")
     print("0. Exit")
     print("==========================")
-    n=int(input("Enter your choice:"))
-    if n==0:
+    number=input("Enter your choice:")
+#=====================================================
+    if number=="0":
         print("Goodbye!")
         break
-    elif n==1:
-        s=input("Enter a customer's name: ")
-        if s in customers:
-                for n , i ,r in zip(customers,scores,risk_levels):
-                    if s ==n:
-                        print(f"customer's name {n}")
-                        print(f"customer's score {i}")
-                        print(f"customer's risk {r}")
-        else:
-            print("Customer not found")
+#=====================================================
+    elif number=="1":
+        print(f"Name  Score  Risk")
+        print("------------------")
+        for i,m,j in zip(customers,scores,risk_levels):
+            print (f"{i} , {m} , {j}")
+
+        print ("=============== SUMMARY ================")
+        print(f"High Risk: {num_high}")
+        print(f"Medium Risk: {num_medium}")
+        print(f"Low Risk: {num_low}")
+        print(f"Average Score: {average_score:.2f}")
+        print()
+        print(f"Best Customer: {high_name}({high_num})")
+        print(f"Worst  Customer: {low_name}({low_num})")
 
 
-    elif n==2:
+#=====================================================
+    elif number=="2":
         s=input("Enter a customer's name: ")
         if s in customers:
-            for n , i ,r in zip(customers,scores,risk_levels):
-                if s ==n:
-                    print(f"customer's name {n}")
+            for z , i ,r in zip(customers,scores,risk_levels):
+                if s ==z:
+                    print(f"customer's name {z}")
                     print(f"customer's score {i}")
                     print(f"customer's risk {r}")
         else:
-            print("Customer not found")
-
+            print("Customer not found!")
+#=====================================================
     else:
         print("Invalid choice!")
