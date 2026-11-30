@@ -1,3 +1,4 @@
+#given Data
 customers = [
 "Ahmed", "Sara", "Omar", "Mona",
 "Ali", "Nour", "Youssef", "Hana",
@@ -12,6 +13,7 @@ scores = [
 #for name,s in zip(customers,scores):
     #print(f"{name} has a score of {s}")
 
+#Classify Customers
 risk_levels=[]
 
 for name, s in zip(customers, scores):
@@ -24,6 +26,7 @@ for name, s in zip(customers, scores):
 
 #print(risk_levels)
 
+#Calculate Statistics
 num_high=0
 num_medium=0
 num_low=0
@@ -35,6 +38,7 @@ for s in risk_levels:
     else:
         num_low+=1
 
+#Find The Best and Worst Customers
 high_num=scores[0]
 high_name=customers[0]
 for n,m  in zip(scores,customers):
@@ -65,6 +69,8 @@ for i in scores:
     average_score+=i
 
 average_score=average_score/len(scores)
+
+#Display a Report
 
 #print ("=============== SUMMARY ================")
 #print(f"High Risk: {num_high}")
