@@ -1,4 +1,4 @@
-
+#Given Data
 orders = [
     {
         "id": 101,
@@ -134,12 +134,6 @@ print(High_Spending_Customers)
 sorted_customers= sorted(Customer_Spending.items(),key=lambda x:x[1],reverse=True)
 
 print(sorted_customers)
-
-
-#1 Omar 3750 EGP 
-#2 Ahmed 1500 EGP 
-#3 Sara 900 EGP 
-#4 Mona 900 EGP
 
 for i , (n,k) in enumerate(sorted_customers , start=1):
     print(f"{i} {n} {k} EGP")
